@@ -1,7 +1,7 @@
 # PE100A Yocto 2.5 Kernel 4.14.98
 
 ## Flash image
-* **ASUS PE100A Yocto-2.5 BSP flash image SOP**
+* **ASUS PE100A - Yocto 2.5 BSP flash image SOP**
 1. **Getting an image**
     1. Get Yocto-2.5 pre-release image from ASUS contact window
 
@@ -142,7 +142,7 @@
 &nbsp;
 
 ## Build image SOP
-* **ASUS PE100A Yocto-2.5 BSP build SOP**
+* **ASUS PE100A - Yocto 2.5 BSP build SOP**
 1. **Create an Ubuntu machine environment**  
     Using one of the following versions is recommended: 16.04/18.04/20.04
 
@@ -222,7 +222,7 @@
 
 # PE100A Yocto 3.2 Kernel 5.10.9
 ## Flash image
-* **ASUS PE100A Yocto-3.2 BSP flash image SOP**
+* **ASUS PE100A - Yocto 3.2 BSP flash image SOP**
 1. **Getting an image**
     1. Get Yocto-3.2 pre-release image from ASUS contact window
 
