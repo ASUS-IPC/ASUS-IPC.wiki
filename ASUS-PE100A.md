@@ -221,7 +221,7 @@
 
 
 # PE100A Yocto 3.2 Kernel 5.10.9
-## Flash Image
+## Flash image
 * **ASUS PE100A Yocto-3.2 BSP flash image SOP**
 1. **Getting an image**
     1. Get Yocto-3.2 pre-release image from ASUS contact window
