@@ -363,7 +363,7 @@
 
 
 ## Build image SOP
-* **ASUS PE100A Yocto-3.2 BSP build SOP**
+* **ASUS PE100A - Yocto 3.2 BSP build SOP**
 1. **Create an Ubuntu machine environment**  
     Using one of the following versions is recommended: 16.04/18.04/20.04
 
