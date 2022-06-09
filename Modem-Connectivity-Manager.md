@@ -22,7 +22,9 @@
     ````
 
 
-# LTE SOP - Quectel CM
+# Quectel-CM
+
+* **LTE SOP for Quectel-CM**
 * **Please be noticed that this guide is only for version listed below:**
 
     | OS version      | PE100A  | PV100A |
@@ -61,8 +63,10 @@
     quectel-CM –s <apn> -p <pin>
     ```
 
-# LTE SOP - ModemManager
 
+# ModemManager
+
+* **LTE SOP for ModemManager**
 * **Please be noticed that this guide is only for version listed below:**
 
     | OS version      | PE100A  | PV100A |
@@ -93,6 +97,7 @@
     ```
     lte.sh reset
     ```
+
 
 # ASUS Connectivity Manager
 
