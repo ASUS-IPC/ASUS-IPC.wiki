@@ -1,5 +1,5 @@
 # PV100A Yocto 2.5 Kernel 4.14.98
-## Flash Image
+## Flash image
 * **ASUS PV100A Yocto-2.5 BSP flash image SOP**  
 ref: [PE100A Yocto 2.5 - Flash Image](https://github.com/ASUS-IPC/ASUS-IPC/wiki/ASUS-PE100A#flash-image)
 ## Build image SOP
