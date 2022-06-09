@@ -22,7 +22,7 @@
     ````
 
 
-# LTE SOP - Quectel-CM
+# LTE SOP - Quectel CM
 * **Please be noticed that this guide is only for version listed below:**
 
     | OS version      | PE100A  | PV100A |
