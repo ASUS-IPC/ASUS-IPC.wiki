@@ -1,6 +1,6 @@
 # PE100A Yocto 2.5 Kernel 4.14.98
 
-## Flash Image
+## Flash image
 * **ASUS PE100A Yocto-2.5 BSP flash image SOP**
 1. **Getting an image**
     1. Get Yocto-2.5 pre-release image from ASUS contact window
