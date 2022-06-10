@@ -129,31 +129,163 @@
     Which **COMMAND** means different function and **PARAMS** are depanded on what command needs.
 In addition to termainal, logs will also printed at /var/log/syslog while executing asus_cmcli.
 
-1. **Get modem info**
+## 1. Get modem info
+```
+    asus_cmcli get_modems
+```
+* **Description**  
+    Get the information of modems.
+
+* **Return**
     ```
-        asus_cmcli get_modems
-    ```
-    **Description**  
-    Get the information of modems. 
- 
-    **Return**  
-    ```
-        sh-5.0# asus_cmcli get_modems
-        Index: 0
-        Path: /org/freedesktop/ModemManager1/Modem/0
-        Manufacturer: QUALCOMM INCORPORATED
-        Name: QUECTEL Mobile Broadband Module
-        Version: EC25JFAR06A05M4G
+    sh-5.0# asus_cmcli get_modems
+    Index: 0
+    Path: /org/freedesktop/ModemManager1/Modem/0
+    Manufacturer: QUALCOMM INCORPORATED
+    Name: QUECTEL Mobile Broadband Module
+    Version: EC25JFAR06A05M4G
     ```
 
-2. **Start network**
-3. **Stop network**
-4. **Power on**
-5. **Power off**
-6. **Power cycle**
-7. **Keep alive**
-8. **Get status**
-9. **Get attached status**
+## 2. Start network
+```
+    asus_cmcli start
+```
+* **Description**  
+    Start the cellular network connectivity.
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli start
+    no previous settings, create new by sim's mcc mnc
+    modem detected
+    check profile with mcc=466 and mnc=92
+    use connection settings with apn=internet, user=, password=
+    connecting...
+    ```
+
+## 3. Stop network
+```
+    asus_cmcli stop
+```
+* **Description**  
+    Stop the cellular network connectivity.
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli stop
+    disconnecting Cellular...
+    Connection 'Cellular' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+    ```
+
+## 4. Power on
+```
+    asus_cmcli power_on
+```
+* **Description**  
+    Power on the modem.
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli power_on
+    modem power state is on
+    power already on
+
+    ```
+
+## 5. Power off
+```
+    asus_cmcli power_off
+```
+* **Description**  
+    Power off the modem.
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli power_off
+    modem power state is on
+    set modem power state off
+
+    ```
+
+## 6. Power cycle
+```
+    asus_cmcli power_cycle
+```
+* **Description**  
+    Power off and power on the modem.
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli power_cycle
+    modem power state is on
+    set modem power state off
+    modem power state is off
+    reset modem to turn on
+    ```
+
+## 7. Keep alive
+```
+    asus_cmcli keepalive [PARAMS]
+```
+* **Description**  
+    Control the keep alive feature for connecting to cellular network automaticly.
+
+* **Parameters**  
+    |Params|Description|
+    |-|-|
+    |status|Show current status|
+    |start|Turn on the keep alive feature|
+    |stop|Turn off the keep alive feature|
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli keepalive status
+    Keepalive status: on
+    sh-5.0# asus_cmcli keepalive stop
+    Disable keepalive service
+    sh-5.0# asus_cmcli keepalive start
+    Enable keepalive service
+    ```
+
+## 8. Get status
+```
+    asus_cmcli status
+```
+* **Description**  
+    Get the status of the cellular network connection and the information of IP.
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli status
+    Connected: yes
+    Interface: wwan0
+    Apn: internet
+    Roaming: allowed
+    IPv4 address: 10.44.15.29
+    IPv4 gateway: 10.44.15.30
+    IPv4 mtu: 1500
+    IPv4 dns: 168.95.1.1 / 168.95.192.1
+    IPv6 address: --
+    IPv6 gateway: --
+    IPv6 mtu: --
+    IPv6 dns: --
+    ```
+
+## 9. Get attached status
+```
+    asus_cmcli attach_status
+```
+* **Description**  
+    Get the attached status of the modem, including the state of the modem and the access technology that the modem use with, or connection status to carrier’s network.
+
+* **Return**
+    ```
+    sh-5.0# asus_cmcli attach_status
+    Registration state: connected
+    Flight mode: off
+    Radio interface: lte
+    ```
+
 10. **Switch SIM**
 11. **Unlock SIM**
 12. **Flight mode**
@@ -172,3 +304,5 @@ In addition to termainal, logs will also printed at /var/log/syslog while execut
 25. **Get cell location info**
 26. **Set failover**
 27. **Get failover status**
+
+&nbsp;
