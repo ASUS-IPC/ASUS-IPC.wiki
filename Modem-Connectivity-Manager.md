@@ -2,11 +2,11 @@
 
 * **OS version table for modem connectivity manager tools:**  
 
-    |Model-OS | PE100A Yocto 2.5 (sumo) | PE100A Yocto 3.2 | PV100A Yocto 2.5 (sumo) | PV100A Yocto 3.2 |
-    |:-:|:-:|:-:|:-:|:-:|
-    |Quectel-CM   | ver < 1.0.11            | ver < 0.0.3 | ver < 0.0.21            | ver = 0.0.1 |
-    |ModemManager | 1.0.11 <= ver <= 1.0.15 | --          | 0.0.21 <= ver <= 0.0.23 | --          |
-    |ASUS-CM      | 1.0.15 < ver            | 0.0.3 < ver | 0.0.23 < ver            | 0.0.1 < ver |
+    |Model-OS | PE100A - Yocto 2.5 (sumo) | PE100A - Yocto 3.2 | PV100A - Yocto 2.5 (sumo) |
+    |:-:|:-:|:-:|:-:|
+    |Quectel-CM   | ver < 1.0.11            | ver < 0.0.3 | ver < 0.0.21             |
+    |ModemManager | 1.0.11 <= ver <= 1.0.15 | --          | 0.0.21 <= ver <= 0.0.23  |
+    |ASUS-CM      | 1.0.15 < ver            | 0.0.3 < ver | 0.0.23 < ver             |
 
     * You can check the file name of release image to get the verion number:
         * **PE100A_YOCTO_1.0.13**_202109150127_UTC_RELEASE: **PE100A Yocto 2.5 (sumo)**, ver = **1.0.13**
@@ -34,7 +34,7 @@
     | OS version      | PE100A  | PV100A |
     |-|-|-|
     |Yocto 2.5 (sumo) | version < 1.0.11 | version < 0.0.21 | 
-    |Yocto 3.2        | version < 0.0.3  | version = 0.0.1  |
+    |Yocto 3.2        | version < 0.0.3  | --  |
 
     We use **Quectel-CM** to establish cellular data connection, and also provide additional tool to setup connection settings. With **AUTO_CONNECT** enabled, your device will execute **Quectel-CM** with the settings located at `/etc/lte/lte.conf` after device boot up.
 
