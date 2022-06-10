@@ -9,9 +9,9 @@
     |ASUS-CM      | 1.0.15 < ver            | 0.0.3 < ver | 0.0.23 < ver            | 0.0.1 < ver |
 
     * You can check the file name of release image to get the verion number:
-        * **PE100A_YOCTO_1.0.13**_202109150127_UTC_RELEASE: **Yocto 2.5(sumo)**, ver = **1.0.13**
-        * **PE100A_YOCTO-3.2_1.0.5**_202203180514_UTC_RELEASE: **Yocto 3.2**, ver = **1.0.5**
-        * **PV100A-2G_YOCTO_1.0.3**_202203250606_UTC_RELEASE: **Yocto 2.5(sumo)**, ver = **1.0.03**
+        * **PE100A_YOCTO_1.0.13**_202109150127_UTC_RELEASE: **PE100A Yocto 2.5 (sumo)**, ver = **1.0.13**
+        * **PE100A_YOCTO-3.2_1.0.5**_202203180514_UTC_RELEASE: **PE100A Yocto 3.2**, ver = **1.0.5**
+        * **PV100A**-2G_**YOCTO_1.0.3**_202203250606_UTC_RELEASE: **PV100A Yocto 2.5 (sumo)**, ver = **1.0.03**
     * You can also check the current release version number by `cat /etc/os-release` and make sure that the SOP or document is correct for your OS version:  
 
         ````
