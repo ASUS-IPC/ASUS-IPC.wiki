@@ -8,6 +8,30 @@ ref: [PE100A Yocto 2.5 - Build image SOP](https://github.com/ASUS-IPC/ASUS-IPC/w
 
 &nbsp;
 
+# G-sensor enable/disable
+1. **G-Sensor disable**
+    ```
+    Open adb shell or Terminal
+    $ /MCU_test_tool/gsensor_test disable
+    PASS
+    ````
+2. **G-Sensor enable**
+    ````
+    Open adb shell or Terminal
+    $ /MCU_test_tool/gsensor_test enable
+    PASS
+    ````
+3. **G-Sensor read**
+    ````
+    Open adb shell or Terminal
+    $ /MCU_test_tool/gsensor_test read
+    (x1, y2, z3)
+    (x2, y2, z2)
+    ...
+    ````
+
+&nbsp;
+
 # Thermal sensor detect
 1. **SOC Thermal Sensor**
     * **Check CPU Zone:**
