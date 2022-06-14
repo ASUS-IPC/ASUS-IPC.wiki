@@ -6,7 +6,29 @@ ref: [PE100A Yocto 2.5 - Flash image](https://github.com/ASUS-IPC/ASUS-IPC/wiki/
 * **ASUS PV100A - Yocto 2.5 BSP build SOP**  
 ref: [PE100A Yocto 2.5 - Build image SOP](https://github.com/ASUS-IPC/ASUS-IPC/wiki/ASUS-PE100A#build-image-sop)
 
+
 &nbsp;
+
+
+# LTE module function
+## LTE module wakeup function
+
+* **For PV100A**
+* **Wakeup by SMS and RING**
+* To enable the wakeup function of your LTE module, click the weston-terminal icon in the upper left corner of your screen, and type the first command below when prompted:
+
+    * **Enable wakeup function**
+        ```
+        mm_cli set-wakeup 1
+        ```
+    * **Disable wakeup function**
+        ```
+        mm_cli set-wakeup 0
+        ```
+
+
+&nbsp;
+
 
 # G-sensor enable/disable
 1. **G-Sensor disable**
@@ -30,7 +52,9 @@ ref: [PE100A Yocto 2.5 - Build image SOP](https://github.com/ASUS-IPC/ASUS-IPC/w
     ...
     ````
 
+
 &nbsp;
+
 
 # Thermal sensor detect
 1. **SOC Thermal Sensor**
@@ -61,23 +85,6 @@ ref: [PE100A Yocto 2.5 - Build image SOP](https://github.com/ASUS-IPC/ASUS-IPC/w
         --> tempture = 39.000 Degrees C, Completion code = 0x00
         ```
 
-&nbsp;
-
-
-# LTE module function
-## LTE module wakeup function
-
-* **For PV100A**
-* **Wakeup by SMS and RING**
-* To enable the wakeup function of your LTE module, click the weston-terminal icon in the upper left corner of your screen, and type the first command below when prompted:
-
-    * **Enable wakeup function**
-        ```
-        mm_cli set-wakeup 1
-        ```
-    * **Disable wakeup function**
-        ```
-        mm_cli set-wakeup 0
-        ```
 
 &nbsp;
+
