@@ -63,3 +63,21 @@ ref: [PE100A Yocto 2.5 - Build image SOP](https://github.com/ASUS-IPC/ASUS-IPC/w
 
 &nbsp;
 
+
+# LTE module function
+## LTE module wakeup function
+
+* **For PV100A**
+* **Wakeup by SMS and RING**
+* To enable the wakeup function of your LTE module, click the weston-terminal icon in the upper left corner of your screen, and type the first command below when prompted:
+
+    * **Enable wakeup function**
+        ```
+        mm_cli set-wakeup 1
+        ```
+    * **Disable wakeup function**
+        ```
+        mm_cli set-wakeup 0
+        ```
+
+&nbsp;
