@@ -437,8 +437,9 @@
     ```
     $ build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/imx-image-full-imx8mq-pe100a.wic.bz2
     ```
-&nbsp;
 
+
+&nbsp;
 
 
 # LTE module function
@@ -448,6 +449,7 @@
 * **For PE100A**  
 
 * To enable the hot-plug function of your LTE module, click the weston-terminal icon in the upper left corner of your screen, and type the first command below when prompted:
+
     * **Enable hot-plug function**
         ```
         mm_cli sim-detect 1
@@ -460,3 +462,5 @@
         ```    
         mm_cli sim-detect 
         ```
+
+&nbsp;
