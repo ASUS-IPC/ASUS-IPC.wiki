@@ -1,7 +1,168 @@
 # PV100A - Yocto 2.5 Kernel 4.14.98
+
 ## Flash image
-* **ASUS PV100A - Yocto 2.5 BSP flash image SOP**  
-ref: [PE100A Yocto 2.5 - Flash image](https://github.com/ASUS-IPC/ASUS-IPC/wiki/ASUS-PE100A#flash-image)
+
+* **ASUS PV100A - Yocto 2.5 BSP flash image SOP**
+
+### 1. Getting an image
+
+1. Get Yocto-2.5 pre-release image from ASUS contact window
+
+2. Build an image from source code:  
+    Please refer to "PV100A Yocto-2.5 BSP build SOP" for instructions  
+
+* **Note:**
+    * If you build from _**build.sh**_, then you can find bootloader, raw image, and flash boot in `Image-imx8mq-pv100a2g_DEBUG` folder.
+    * If you build from manual command, you can find image and tool in below folder:
+        - **Bootloader:**
+
+            ````
+            build_imx8mq-pv100a2g_DEBUG/tmp/deploy/images/imx8mq-pv100a2g/imx-boot-imx8mq-pv100a2g-2G.bin-flash_evk
+            ````
+        - **Raw Image:**
+
+            ````
+            build_imx8mq-pv100a2g/tmp/deploy/images/imx8mq-pv100a2g/fsl-image-qt5-validation-imx-imx8mq-pv100a2g.sdcard.bz2
+            ````
+        - **flash tool:**
+
+            ````
+            sources/meta-asus-local/tools/flash_tool/*
+            ````  
+        Please copy all of them to another folder and rename  
+
+&nbsp;
+
+
+### 2. Flash image to eMMC
+
+* **Case 1. Device without an OS image (Open Box)**
+
+    Although PV100A is shipped without any OS by default, it enters into fastboot mode when it’s booted up.  
+
+    **Flash image:**
+    1. Power the device with an adaptor.
+    2. The device will stay in fastboot mode as shown below.
+
+        ![image](https://user-images.githubusercontent.com/51226852/168949723-d7264773-9192-45dd-ac8a-89a8fb838c46.png)
+
+    3. Connect the device and host computer (PC or NB) with USB Type-C® cable.
+    4. Enter image folder and double click _**flashall.cmd**_ (Windows) / _**flashall.sh**_ (Linux) to start image flashing.
+
+        ![image](https://user-images.githubusercontent.com/51226852/168949848-7be2f879-31e5-481b-bf6a-936ccbe4a933.png)
+
+        If you use Ubuntu and _**flashall.sh**_ to download image, your Ubuntu server may encounter this problem:
+        ````
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
+        ````
+        * Solution:  
+            1. Edit the source list ` sudo nano /etc/apt/sources.list ` to add the following line:
+
+                ````
+                deb http://security.ubuntu.com/ubuntu xenial-security main
+                ````
+            2. Then ` sudo apt update ` and ` sudo apt install libssl1.0.0 `.
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
+
+
+    5. The device will reboot to Yocto OS automatically once the process is completed.
+
+        ![image](https://user-images.githubusercontent.com/51226852/168949965-700591ba-ecc3-46a4-8c89-68becf71274e.png)
+
+
+&nbsp;
+
+
+* **Case 2. Flash an image in fastboot mode**  
+
+    Use “reboot-bootloader” command to make device enter fastboot mode so then the OS image can be flashed directly.  
+
+    **Flash image:**
+    1. Power the device with an adaptor, and wait for the device to boot into Debian OS.
+    2. Open a terminal windows and enter `reboot-bootloader` command
+
+        ![image](https://user-images.githubusercontent.com/51226852/169430173-6d1690e0-c457-4cd3-8674-b179e56ff94b.png)
+
+    3. The device will stay in fastboot mode
+
+        ![image](https://user-images.githubusercontent.com/51226852/169430188-a0de5a62-8b6b-4dd2-9ff6-2a55a7de4a47.png)
+
+    4. Connect the device and host computer (PC or NB) with USB Type-C® cable.
+    5. Enter image folder and double click _**flashall.cmd**_ (Windows) / _**flashall.sh**_ (Linux) to start image flashing.
+
+        ![image](https://user-images.githubusercontent.com/51226852/169430234-17c17712-6600-41a7-b167-225bd1a7eaac.png)
+        
+        If you use Ubuntu and _**flashall.sh**_ to download image, your Ubuntu server may encounter this problem:
+        ````
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
+        ````
+        * Solution:
+            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:
+
+                ````
+                deb http://security.ubuntu.com/ubuntu xenial-security main
+                ````
+            2. Then `sudo apt update` and `sudo apt install libssl1.0.0`.  
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory
+
+
+&nbsp;
+
+
+* **Case 3. Flash an image in serial download mode (For unbricking)**  
+
+    If device is in brick state or is with an empty eMMC, we can use “serial download mode” to flash an image.  
+
+    **Flash image**
+    1. Toggle boot_mode switch to “Serial downloader” + “eMMC boot ”
+
+        | DIP | 1 | 2 | 3 | 4 |
+        |:-:|:-:|:-:|:-:|:-:|
+        |ON/OFF| OFF | ON | OFF | ON |  
+
+        ![image](https://user-images.githubusercontent.com/51226852/173790159-0aa7a2e1-da65-44f0-a64f-bd9d6e58780c.png)
+
+
+    2. Power the device with an adapter.
+    3. Connect the device and host computer (PC or NB) with USB Type-C® cable
+    4. Enter image folder and double click _**flashall.cmd**_ (Windows) / _**flashall.sh**_ (Linux) to start image flashing.
+
+        ![image](https://user-images.githubusercontent.com/51226852/169433781-54ce9fc4-48ac-49ff-b1c8-1f8298f223f5.png)
+
+        If you use Ubuntu and _**flashall.sh**_ to download image, your Ubuntu server may encounter this problem:
+        ````
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
+        ````
+        * Solution:
+            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:  
+
+                ````
+                deb http://security.ubuntu.com/ubuntu xenial-security main
+                ````
+            2. Then `sudo apt` update and `sudo apt install libssl1.0.0`.  
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
+
+
+    5. Remove the power adapter and toggle boot mode switch to “Internal boot” + “eMMC boot”
+
+        | DIP | 1 | 2 | 3 | 4 |
+        |:-:|:-:|:-:|:-:|:-:|
+        |ON/OFF| ON | OFF | OFF | ON | 
+
+        ![image](https://user-images.githubusercontent.com/51226852/173791259-3c76b676-457b-4190-b71d-c2fc2ce313fd.png)
+
+
+    6. The device will reboot to Debian OS automatically once the process is completed.
+
+        ![image](https://user-images.githubusercontent.com/51226852/169434518-14c102ba-20c0-4dd0-bc55-a97cc08685ae.png)
+
+
+&nbsp;
+
+
 ## Build image SOP
 * **ASUS PV100A - Yocto 2.5 BSP build SOP**  
 ref: [PE100A Yocto 2.5 - Build image SOP](https://github.com/ASUS-IPC/ASUS-IPC/wiki/ASUS-PE100A#build-image-sop)
