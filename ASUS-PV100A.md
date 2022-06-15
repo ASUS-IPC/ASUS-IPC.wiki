@@ -165,7 +165,7 @@
 
 ## Build image SOP
 
-* **ASUS PE100A - Yocto 2.5 BSP build SOP**
+* **ASUS PV100A - Yocto 2.5 BSP build SOP**
 
 1. **Create an Ubuntu machine environment**  
 
