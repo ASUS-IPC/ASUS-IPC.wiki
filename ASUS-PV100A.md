@@ -12,8 +12,9 @@
     Please refer to "PV100A Yocto-2.5 BSP build SOP" for instructions  
 
 * **Note:**
-    * If you build from _**build.sh**_, then you can find bootloader, raw image, and flash boot in `Image-imx8mq-pv100a2g_DEBUG` folder.
+    * If you build from **build.sh**, then you can find bootloader, raw image, and flash boot in `Image-imx8mq-pv100a2g_DEBUG` folder.
     * If you build from manual command, you can find image and tool in below folder:
+
         - **Bootloader:**
 
             ````
@@ -47,11 +48,11 @@
         ![image](https://user-images.githubusercontent.com/51226852/168949723-d7264773-9192-45dd-ac8a-89a8fb838c46.png)
 
     3. Connect the device and host computer (PC or NB) with USB Type-C® cable.
-    4. Enter image folder and double click _**flashall.cmd**_ (Windows) / _**flashall.sh**_ (Linux) to start image flashing.
+    4. Enter image folder and double click **flashall.cmd** (Windows) / **flashall.sh** (Linux) to start image flashing.
 
         ![image](https://user-images.githubusercontent.com/51226852/168949848-7be2f879-31e5-481b-bf6a-936ccbe4a933.png)
 
-        If you use Ubuntu and _**flashall.sh**_ to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
@@ -89,11 +90,11 @@
         ![image](https://user-images.githubusercontent.com/51226852/169430188-a0de5a62-8b6b-4dd2-9ff6-2a55a7de4a47.png)
 
     4. Connect the device and host computer (PC or NB) with USB Type-C® cable.
-    5. Enter image folder and double click _**flashall.cmd**_ (Windows) / _**flashall.sh**_ (Linux) to start image flashing.
+    5. Enter image folder and double click **flashall.cmd** (Windows) / **flashall.sh** (Linux) to start image flashing.
 
         ![image](https://user-images.githubusercontent.com/51226852/169430234-17c17712-6600-41a7-b167-225bd1a7eaac.png)
         
-        If you use Ubuntu and _**flashall.sh**_ to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
@@ -127,11 +128,11 @@
 
     2. Power the device with an adapter.
     3. Connect the device and host computer (PC or NB) with USB Type-C® cable
-    4. Enter image folder and double click _**flashall.cmd**_ (Windows) / _**flashall.sh**_ (Linux) to start image flashing.
+    4. Enter image folder and double click **flashall.cmd** (Windows) / **flashall.sh** (Linux) to start image flashing.
 
         ![image](https://user-images.githubusercontent.com/51226852/169433781-54ce9fc4-48ac-49ff-b1c8-1f8298f223f5.png)
 
-        If you use Ubuntu and _**flashall.sh**_ to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
