@@ -9,17 +9,20 @@
         Please refer to "PE100A Yocto-2.5 BSP build SOP" for instructions  
 
     * **Note:**
-        * If you build from build.sh, then you can find bootloader, raw image, and flash boot in _Image-imx8mq-pe100a_DEBUG_ folder.
+        * If you build from build.sh, then you can find bootloader, raw image, and flash boot in `Image-imx8mq-pe100a_DEBUG` folder.
         * If you build from manual command, you can find image and tool in below folder:
+
             1. **Bootloader:**
                 ````
                 build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/imx-boot-imx8mq-pe100a-4G.bin-flash_evk
                 ````
             2. **Raw Image:**
+
                 ````
                 build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/ fsl-image-qt5-validation-imx-imx8mq-pe100a.sdcard.bz2
                 ````
             3. **flash tool:**
+
                 ````
                 sources/meta-asus-local/tools/flash_tool/*
                 ````  
@@ -45,15 +48,17 @@
 
         If you use Ubuntu and _flashall.sh_ to download image, your Ubuntu server may encounter this problem:
         ````
-        error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
         * Solution:  
             1. Edit the source list ` sudo nano /etc/apt/sources.list ` to add the following line:
+
                 ````
                 deb http://security.ubuntu.com/ubuntu xenial-security main
                 ````
-            2. Then ` sudo apt update ` and ` sudo apt install libssl1.0.0 `.  
-            https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
+            2. Then ` sudo apt update ` and ` sudo apt install libssl1.0.0 `.
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
 
     5. The device will reboot to Yocto OS automatically once the process is completed.
 
@@ -67,7 +72,7 @@
 
     **Flash image:**
     1. Power the device with an adaptor, and wait for the device to boot into Debian OS.
-    2. Open a terminal windows and enter **“reboot-bootloader”** command
+    2. Open a terminal windows and enter `reboot-bootloader` command
 
         ![image](https://user-images.githubusercontent.com/51226852/169430173-6d1690e0-c457-4cd3-8674-b179e56ff94b.png)
 
@@ -82,15 +87,17 @@
         
         If you use Ubuntu and flashall.sh to download image, your Ubuntu server may encounter this problem:
         ````
-        error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
         * Solution:
-            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:  
+            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:
+
                 ````
                 deb http://security.ubuntu.com/ubuntu xenial-security main
                 ````
-            2. Then `sudo apt update` and `sudo apt install libssl1.0.0`.  
-            https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory
+            2. Then `sudo apt update` and `sudo apt install libssl1.0.0`.
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory
 
 &nbsp;
 
@@ -117,15 +124,17 @@
 
         If you use Ubuntu and flashall.sh to download image, your Ubuntu server may encounter this problem:
         ````
-        error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
         * Solution:
-            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:  
+            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:
+
                 ````
                 deb http://security.ubuntu.com/ubuntu xenial-security main
                 ````
-            2. Then `sudo apt` update and `sudo apt install libssl1.0.0`.  
-            https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
+            2. Then `sudo apt` update and `sudo apt install libssl1.0.0`.
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
 
     5. Remove the power adapter and toggle boot mode switch to “Internal boot” + “eMMC boot”
 
@@ -143,10 +152,12 @@
 
 ## Build image SOP
 * **ASUS PE100A - Yocto 2.5 BSP build SOP**
-1. **Create an Ubuntu machine environment**  
+1. **Create an Ubuntu machine environment**
+
     Using one of the following versions is recommended: 16.04/18.04/20.04
 
 2. **Download Yocto source code from github** (https://github.com/ASUS-IPC/manifest)
+
     ````
     $ git config --global user.name "Your Name"
     $ git config --global user.email "Your Email"
@@ -170,12 +181,15 @@
     $ repo init -u https://github.com/ASUS-IPC/manifest.git -m asus-pe100a-4.14.98-1.0.15.xml
     $ repo sync -j4
     ````
+
 3. **Setup Docker**
     * **Uninstall old versions**
+
         ```
         $ sudo apt-get remove docker docker-engine docker.io containerd runc
         ```
     * **Install Docker Engine - Community** https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+
         ```
         $ sudo apt-get update
         $ sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
@@ -187,7 +201,9 @@
         $ sudo docker run hello-world
         ```
     * **Manage Docker as a non-root user** https://docs.docker.com/install/linux/linux-postinstall/  
+
         If you don’t want to preface the docker command with sudo, create a Unix group called docker and add users to it.
+
         ```
         $ sudo groupadd docker
         $ sudo usermod -aG docker $USER
@@ -195,56 +211,72 @@
           
         $ docker run hello-world
         ```
+
 4. **Docker build:**
+
     * Go to to the directory where the downloaded the code base is located in, and execute the script. This will take a while as it installs the necessary packages on the host and builds the Docker image.
+
         ```
         $ cd ~/asus-yocto-sumo
         $ ./docker_builder/docker-builder-run.sh
         ```
-    * Once the step above is finished, you are in the shell of the newly started Docker container. You can issue the following command to build all the images for yocto. Below was sample command for ASUS PE100A, If you want to build image for other HW device, please change the MACHINE name (ex. imx8mq-pv100a for ASUS PV100A)  
-        For 4.14.98:
+    * Once the step above is finished, you are in the shell of the newly started Docker container. You can issue the following command to build all the images for yocto. Below was sample command for ASUS PE100A, If you want to build image for other HW device, please change the MACHINE name (ex. imx8mq-pv100a for ASUS PV100A)
+
         ```
         $ DISTRO=fsl-imx-xwayland MACHINE=imx8mq-pe100a EULA=1 source fsl-setup-release.sh -b build_imx8mq-pe100a
         $ bitbake fsl-image-qt5-validation-imx
         ```
+
 5. **After build successfully, you can find all image at below path**  
-    Bootloader Image for 4.14.98:
+
+    Bootloader Image:
+
     ```
     $ build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/imx-boot-imx8mq-pe100a-sd.bin
     ```
-    Full Raw Image for 4.14.98:
+    Full Raw Image:
+
     ```
     $ build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/fsl-image-qt5-validation-imx-imx8mq-pe00a.sdcard.bz2
     ```
+
+
 &nbsp;
 
 
 
 # PE100A - Yocto 3.2 Kernel 5.10.9
 ## Flash image
+
 * **ASUS PE100A - Yocto 3.2 BSP flash image SOP**
+
 1. **Getting an image**
     1. Get Yocto-3.2 pre-release image from ASUS contact window
 
     2. Build an image from source code:
+
         Please refer to "PE100A Yocto-3.2 BSP build SOP" for instructions  
 
     * **Note:**
-        * If you build from build.sh, then you can find bootloader, raw image, and flash boot in _Image-imx8mq-pe100a_DEBUG_ folder.
+        * If you build from build.sh, then you can find bootloader, raw image, and flash boot in `Image-imx8mq-pe100a_DEBUG` folder.
         * If you build from manual command, you can find image and tool in below folder:
             1. **Bootloader:**
+
                 ````
                 build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/imx-boot-imx8mq-pe100a-4G.bin-flash_evk
                 ````
             2. **Raw Image:**
+
                 ````
                 build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/imx-image-full-imx8mq-pe100a.wic.bz2
                 ````
             3. **flash tool:**
+
                 ````
                 sources/meta-asus-local/tools/flash_tool/*
                 ````  
                 Please copy all of them to another folder and rename  
+
 &nbsp;
 
 2. **Flash image to eMMC**
@@ -266,15 +298,17 @@
 
         If you use Ubuntu and _flashall.sh_ to download image, your Ubuntu server may encounter this problem:
         ````
-        error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
         * Solution:  
             1. Edit the source list ` sudo nano /etc/apt/sources.list ` to add the following line:
+
                 ````
                 deb http://security.ubuntu.com/ubuntu xenial-security main
                 ````
-            2. Then ` sudo apt update ` and ` sudo apt install libssl1.0.0 `.  
-            https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
+            2. Then ` sudo apt update ` and ` sudo apt install libssl1.0.0 `.
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
 
     5. The device will reboot to Yocto OS automatically once the process is completed.
 
@@ -285,11 +319,11 @@
 
 * **Case 2. Flash an image in fastboot mode**  
 
-    Use “reboot-bootloader” command to make device enter fastboot mode so then the OS image can be flashed directly.  
+    Use "reboot-bootloader" command to make device enter fastboot mode so then the OS image can be flashed directly.  
 
     **Flash image:**
     1. Power the device with an adaptor, and wait for the device to boot into Debian OS.
-    2. Open a terminal windows and enter **“reboot-bootloader”** command
+    2. Open a terminal windows and enter `reboot-bootloader` command
 
         ![image](https://user-images.githubusercontent.com/51226852/170662671-69bf0fce-c92c-46ae-86c3-5802f41a5666.png)
 
@@ -302,21 +336,23 @@
 
          If you use Ubuntu and flashall.sh to download image, your Ubuntu server may encounter this problem:
         ````
-        error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
+        error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
         * Solution:
-            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:  
+            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:
+
                 ````
                 deb http://security.ubuntu.com/ubuntu xenial-security main
                 ````
-            2. Then `sudo apt update` and `sudo apt install libssl1.0.0`.  
-            https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory
+            2. Then `sudo apt update` and `sudo apt install libssl1.0.0`.
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory
 
 &nbsp;
 
 * **Case 3. Flash an image in serial download mode (For unbricking)**  
 
-    If device is in brick state or is with an empty eMMC, we can use “serial download mode” to flash an image.  
+    If device is in brick state or is with an empty eMMC, we can use "serial download mode" to flash an image.  
 
     **Flash image**
     1. Toggle boot_mode switch to “Serial downloader” + “eMMC boot ”
@@ -340,12 +376,14 @@
         error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
         ````
         * Solution:
-            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:  
+            1. Edit the source list `sudo nano /etc/apt/sources.list` to add the following line:
+
                 ````
                 deb http://security.ubuntu.com/ubuntu xenial-security main
                 ````
-            2. Then `sudo apt` update and `sudo apt install libssl1.0.0`.  
-            https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
+            2. Then `sudo apt` update and `sudo apt install libssl1.0.0`.
+
+            Ref: https://itectec.com/ubuntu/ubuntu-ubuntu-20-04-libssl-so-1-0-0-cannot-open-shared-object-file-no-such-file-or-directory/
 
     5. Remove the power adapter and toggle boot mode switch to “Internal boot” + “eMMC boot”
 
@@ -363,11 +401,15 @@
 
 
 ## Build image SOP
+
 * **ASUS PE100A - Yocto 3.2 BSP build SOP**
-1. **Create an Ubuntu machine environment**  
+
+1. **Create an Ubuntu machine environment**
+
     Using one of the following versions is recommended: 16.04/18.04/20.04
 
 2. **Download Yocto source code from github** (https://github.com/ASUS-IPC/manifest)
+
     ````
     $ git config --global user.name "Your Name"
     $ git config --global user.email "Your Email"
@@ -386,17 +428,21 @@
     ````
     $ repo init -u https://github.com/ASUS-IPC/manifest.git -m $manifest_name
     ````
-    ex. for _asus-pe100a-5.10.9-1.0.5.xml_
+    Ex. for _asus-pe100a-5.10.9-1.0.5.xml_
     ````
     $ repo init -u https://github.com/ASUS-IPC/manifest.git -m asus-pe100a-5.10.9-1.0.5.xml
     $ repo sync -j4
     ````
+
 3. **Setup Docker**
+
     * **Uninstall old versions**
+
         ```
         $ sudo apt-get remove docker docker-engine docker.io containerd runc
         ```
     * **Install Docker Engine - Community** https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+
         ```
         $ sudo apt-get update
         $ sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
@@ -407,8 +453,10 @@
         $ sudo apt-get install docker-ce docker-ce-cli containerd.io
         $ sudo docker run hello-world
         ```
-    * **Manage Docker as a non-root user** https://docs.docker.com/install/linux/linux-postinstall/  
+    * **Manage Docker as a non-root user** https://docs.docker.com/install/linux/linux-postinstall/
+
         If you don’t want to preface the docker command with sudo, create a Unix group called docker and add users to it.
+
         ```
         $ sudo groupadd docker
         $ sudo usermod -aG docker $USER
@@ -416,8 +464,11 @@
           
         $ docker run hello-world
         ```
+
 4. **Docker build:**
+
     * Go to to the directory where the downloaded the code base is located in, and execute the script. This will take a while as it installs the necessary packages on the host and builds the Docker image.
+
         ```
         $ cd ~/asus-yocto-3.2
         $ ./docker_builder/docker-builder-run.sh
@@ -428,12 +479,15 @@
         $ DISTRO=fsl-imx-xwayland MACHINE=imx8mq-pe100a EULA=1 source imx-setup-release.sh -b build_imx8mq-pe100a
         $ bitbake imx-image-full
         ```
+
 5. **After build successfully, you can find all image at below path**  
     Bootloader Image:
+
     ```
     $ build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/imx-boot-imx8mq-pe100a-4G.bin-flash_evk
     ```
     Full Raw Image:
+
     ```
     $ build_imx8mq-pe100a/tmp/deploy/images/imx8mq-pe100a/imx-image-full-imx8mq-pe100a.wic.bz2
     ```
