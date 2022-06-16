@@ -1,15 +1,20 @@
 # PE100A - Yocto 2.5 Kernel 4.14.98
 
 ## Flash image
+
 * **ASUS PE100A - Yocto 2.5 BSP flash image SOP**
+
 1. **Getting an image**
     1. Get Yocto-2.5 pre-release image from ASUS contact window
 
     2. Build an image from source code:
+
         Please refer to "PE100A Yocto-2.5 BSP build SOP" for instructions  
 
     * **Note:**
+
         * If you build from build.sh, then you can find bootloader, raw image, and flash boot in `Image-imx8mq-pe100a_DEBUG` folder.
+
         * If you build from manual command, you can find image and tool in below folder:
 
             1. **Bootloader:**
@@ -46,7 +51,7 @@
 
         ![image](https://user-images.githubusercontent.com/51226852/168949848-7be2f879-31e5-481b-bf6a-936ccbe4a933.png)
 
-        If you use Ubuntu and _flashall.sh_ to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
@@ -85,7 +90,7 @@
 
         ![image](https://user-images.githubusercontent.com/51226852/169430234-17c17712-6600-41a7-b167-225bd1a7eaac.png)
         
-        If you use Ubuntu and flashall.sh to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
@@ -122,7 +127,7 @@
 
         ![image](https://user-images.githubusercontent.com/51226852/169433781-54ce9fc4-48ac-49ff-b1c8-1f8298f223f5.png)
 
-        If you use Ubuntu and flashall.sh to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
@@ -148,10 +153,14 @@
 
         ![image](https://user-images.githubusercontent.com/51226852/169434518-14c102ba-20c0-4dd0-bc55-a97cc08685ae.png)
 
+
 &nbsp;
 
+
 ## Build image SOP
+
 * **ASUS PE100A - Yocto 2.5 BSP build SOP**
+
 1. **Create an Ubuntu machine environment**
 
     Using one of the following versions is recommended: 16.04/18.04/20.04
@@ -246,11 +255,13 @@
 
 
 # PE100A - Yocto 3.2 Kernel 5.10.9
+
 ## Flash image
 
 * **ASUS PE100A - Yocto 3.2 BSP flash image SOP**
 
 1. **Getting an image**
+
     1. Get Yocto-3.2 pre-release image from ASUS contact window
 
     2. Build an image from source code:
@@ -258,8 +269,11 @@
         Please refer to "PE100A Yocto-3.2 BSP build SOP" for instructions  
 
     * **Note:**
+
         * If you build from build.sh, then you can find bootloader, raw image, and flash boot in `Image-imx8mq-pe100a_DEBUG` folder.
+
         * If you build from manual command, you can find image and tool in below folder:
+
             1. **Bootloader:**
 
                 ````
@@ -296,7 +310,7 @@
 
         ![image](https://user-images.githubusercontent.com/51226852/168949848-7be2f879-31e5-481b-bf6a-936ccbe4a933.png)
 
-        If you use Ubuntu and _flashall.sh_ to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
@@ -334,7 +348,7 @@
     4. Connect the device and host computer (PC or NB) with USB Type-C® cable.
     5. Enter image folder and double click **flashall.cmd** (Windows) / **flashall.sh** (Linux) to start image flashing.
 
-         If you use Ubuntu and flashall.sh to download image, your Ubuntu server may encounter this problem:
+         If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.10: cannot open shared object file: No such file or directory
         ````
@@ -371,7 +385,7 @@
 
         ![image](https://user-images.githubusercontent.com/51226852/169433781-54ce9fc4-48ac-49ff-b1c8-1f8298f223f5.png)
 
-        If you use Ubuntu and flashall.sh to download image, your Ubuntu server may encounter this problem:
+        If you use Ubuntu and **flashall.sh** to download image, your Ubuntu server may encounter this problem:
         ````
         error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
         ````
@@ -480,7 +494,8 @@
         $ bitbake imx-image-full
         ```
 
-5. **After build successfully, you can find all image at below path**  
+5. **After build successfully, you can find all image at below path**
+
     Bootloader Image:
 
     ```
