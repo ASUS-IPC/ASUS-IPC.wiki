@@ -1,4 +1,5 @@
-# SBC IMX8P-IM-A
+# IMX8P-IM-A - Yocto 2.5
+
 ## Flash image
 * Ref: [Flash image](https://github.com/ASUS-IPC/ASUS-IPC/wiki/ASUS-PE100A#flash-image)
 
