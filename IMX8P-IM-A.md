@@ -104,3 +104,17 @@
     ```
     $ build_imx8mq-im-a/tmp/deploy/images/imx8mq-im-a/imx-image-full-imx8mq-im-a.wic.bz2
     ```
+
+# 3. IMX8P-IM-A - Debian 10
+
+## 3.1 On the IMX8P board - Set up for console debug
+
+* **Connect IMX8P to PC with a USB serial cable**
+![6](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/80eb775c-2fdd-420b-8829-f0f2ee5a2e31)
+
+## 3.2 Software setting on the IMX8P board - IMX8P-config
+&nbsp;
+
+
+
+
