@@ -134,7 +134,12 @@
 
       ![12](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/9c1a6d21-b7b7-4334-8643-9dacc68bfac0)
 
+   6. Open Putty and select Serial on the PC, and the Serial line can be checked from Windows >Device Manager >Ports (COM & LPT). The speed is 115200 baud.
+      ![5](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/602e2963-2c0a-4d35-8152-11646cacf162)
 
+   7. To set up the putty log file
+
+      ![7](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/dfe4de31-f699-4c71-a0d3-8714839a843b)
 
 
 &nbsp;
