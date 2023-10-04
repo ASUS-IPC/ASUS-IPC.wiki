@@ -113,6 +113,30 @@
 ![6](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/80eb775c-2fdd-420b-8829-f0f2ee5a2e31)
 
 ## 3.2 Software setting on the IMX8P board - IMX8P-config
+   
+   1. Type ”IMX8P-config” in terminal to enter IMX8P Software configuration Tool
+
+      ![11](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/7e863e76-eb7c-4542-bc15-8086b900b270)
+
+   2. Select item 3: Serial
+
+      ![11](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/b9f37e3b-46ca-4ca3-a61e-128ff9a40b2a)
+
+   3. Select “Yes”
+
+      ![11](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/67b37cbc-2326-4dde-8613-0d623beea0b2)
+
+   4. Select “OK”
+
+      ![11](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/64a510bd-8b3c-4362-bcb0-095a52aa48e1)
+
+   5. Select "Yes" to reboot the system
+
+      ![12](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/9c1a6d21-b7b7-4334-8643-9dacc68bfac0)
+
+
+
+
 &nbsp;
 
 
