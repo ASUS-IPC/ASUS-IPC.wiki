@@ -142,8 +142,11 @@
       ![7](https://github.com/ASUS-IPC/ASUS-IPC/assets/126219571/dfe4de31-f699-4c71-a0d3-8714839a843b)
 
 
-&nbsp;
+# 4. Others
 
+## 4.1 ASUS IoT API (DIO Function Control)
 
+* [Asus_API_Programming_Guide_v1.05_20240223.pdf](https://github.com/ASUS-IPC/ASUS-IPC/files/14986445/Asus_API_Programming_Guide_v1.05_20240223.pdf)
 
+* [ASUS API (Library, Header files, Sample code](https://github.com/ASUS-IPC/ASUS-IPC/files/14986447/asusapi_1.0.5-2_aarch64-linux-gnu.zip)
 
